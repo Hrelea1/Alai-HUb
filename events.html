@@ -1,0 +1,808 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Evenimente la Alai Hub — expoziții, ateliere, concerte și cine comunitare." />
+  <title>Evenimente — Alai Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,200;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      width: 100%; height: 100vh;
+      background-color: #f0eeeb;
+      color: #1a1a1a;
+      font-family: 'DM Sans', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow: hidden;
+    }
+
+    /* ── Page Layout ── */
+    .scroll-track { width: 100%; height: 100vh; position: relative; overflow: hidden; }
+
+    .stack-container {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      pointer-events: none; /* let clicks pass through empty area */
+    }
+
+    .bg-blueprint {
+      display: none; /* hidden in this layout */
+    }
+
+    .scroll-indicator {
+      position: fixed; bottom: 2.4rem; left: 2.4rem; z-index: 100;
+      font-size: 0.72rem; font-weight: 300; letter-spacing: 0.1em; color: #8a8a8a;
+    }
+
+    /* ── CARD STACK ── */
+    .cards-stack {
+      position: relative;
+      /* sized to biggest card so centering is correct */
+      width: 460px;
+      height: 660px;
+      pointer-events: auto;
+      z-index: 2;
+    }
+
+    /* Each card anchored to top-left, sized individually, NO transition */
+    .event-card {
+      position: absolute;
+      top: 0; left: 0;
+      border-radius: 2px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: none !important;
+      box-shadow:
+        1px 1px 0 rgba(0,0,0,0.06),
+        3px 3px 8px rgba(0,0,0,0.10),
+        8px 8px 24px rgba(0,0,0,0.12),
+        16px 16px 48px rgba(0,0,0,0.08);
+    }
+
+    /* Card 1 = front = smallest; Card 5 = back = biggest */
+    .event-card--1 { width: 300px; height: 440px; z-index: 5; }
+    .event-card--2 { width: 340px; height: 495px; z-index: 4; }
+    .event-card--3 { width: 380px; height: 550px; z-index: 3; }
+    .event-card--4 { width: 420px; height: 605px; z-index: 2; }
+    .event-card--5 { width: 460px; height: 660px; z-index: 1; }
+
+    /* ─────────────────────────────────────────────────────
+       CARD 1 — Vernisaj · "Lumină și Formă"
+       Style: split layout, gallery photo top, bold type bottom
+    ───────────────────────────────────────────────────── */
+    .event-card--1 {
+      background: #f5f2ee;
+      display: grid;
+      grid-template-rows: 1fr auto;
+    }
+    .c1-photo {
+      width: 100%; height: 100%;
+      background: url('assets/cards/galerie.png') center/cover no-repeat;
+      position: relative;
+    }
+    .c1-photo::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(to bottom, rgba(0,0,0,0) 50%, rgba(245,242,238,1) 100%);
+    }
+    .c1-bottom {
+      background: #f5f2ee;
+      padding: 1rem 1.4rem 1.4rem;
+      flex-shrink: 0;
+    }
+    .c1-label {
+      font-size: 0.55rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #9a8a7a; margin-bottom: 0.4rem;
+      display: flex; justify-content: space-between;
+    }
+    .c1-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.5rem, 4vw, 2rem);
+      line-height: 1.0; color: #1a1a1a;
+      text-transform: uppercase; letter-spacing: -0.02em;
+    }
+    .c1-date {
+      font-size: 0.58rem; font-weight: 300; letter-spacing: 0.12em;
+      color: #8a8a8a; margin-top: 0.5rem;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       CARD 2 — Concert · "Melodii de Seară"
+       Style: dark moody full-bleed, large white type
+    ───────────────────────────────────────────────────── */
+    .event-card--2 {
+      background: #0f0f0f;
+      display: flex; flex-direction: column;
+    }
+    .c2-img {
+      flex: 1;
+      background: url('assets/cards/muzica.png') center/cover no-repeat;
+      opacity: 0.6;
+      position: relative;
+    }
+    .c2-content {
+      padding: 1.2rem 1.4rem 1.6rem;
+      background: #0f0f0f;
+      color: #fff;
+    }
+    .c2-tag {
+      font-size: 0.52rem; font-weight: 500; letter-spacing: 0.22em;
+      text-transform: uppercase; color: #666;
+      border-top: 1px solid #333; padding-top: 0.7rem; margin-bottom: 0.5rem;
+      display: flex; justify-content: space-between;
+    }
+    .c2-title {
+      font-family: 'DM Serif Display', serif; font-style: italic;
+      font-size: clamp(1.5rem, 4vw, 2.1rem);
+      line-height: 1.05; color: #fff; letter-spacing: -0.01em;
+      text-transform: uppercase;
+    }
+    .c2-sub {
+      font-size: 0.6rem; font-weight: 300; color: #888;
+      margin-top: 0.5rem; letter-spacing: 0.06em;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       CARD 3 — Atelier · "Ceramică Utilitară"
+       Style: warm earth tones, photo left half + text right
+    ───────────────────────────────────────────────────── */
+    .event-card--3 {
+      background: #e8ddd0;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .c3-photo {
+      background: url('assets/cards/ateliere.png') center/cover no-repeat;
+      height: 100%;
+    }
+    .c3-text {
+      padding: 1.6rem 1.2rem;
+      background: #e8ddd0;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .c3-number {
+      font-size: 5rem; font-weight: 700; line-height: 1;
+      color: rgba(0,0,0,0.06); letter-spacing: -0.05em;
+    }
+    .c3-main { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; }
+    .c3-tag {
+      font-size: 0.5rem; font-weight: 500; letter-spacing: 0.2em;
+      text-transform: uppercase; color: #7a6555; margin-bottom: 0.6rem;
+    }
+    .c3-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.2rem, 3vw, 1.6rem);
+      line-height: 1.05; color: #1a1a1a;
+      text-transform: uppercase;
+    }
+    .c3-desc {
+      font-size: 0.6rem; font-weight: 300; line-height: 1.5;
+      color: #5a4a3a; margin-top: 0.6rem;
+    }
+    .c3-date {
+      font-size: 0.52rem; letter-spacing: 0.14em;
+      color: #7a6555; margin-top: auto; padding-top: 1rem;
+      border-top: 1px solid rgba(0,0,0,0.12);
+    }
+
+    /* ─────────────────────────────────────────────────────
+       CARD 4 — Masterclass · "Design de Obiect"
+       Style: minimal white, big bold type, orange accent
+    ───────────────────────────────────────────────────── */
+    .event-card--4 {
+      background: #ffffff;
+      display: flex; flex-direction: column;
+      padding: 1.6rem 1.4rem;
+    }
+    .c4-top {
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .c4-tag {
+      font-size: 0.5rem; font-weight: 500; letter-spacing: 0.22em;
+      text-transform: uppercase; color: #9a9a9a;
+    }
+    .c4-num {
+      font-size: 0.55rem; font-weight: 700; letter-spacing: 0.1em;
+      color: #E8622A;
+    }
+    .c4-img-wrap {
+      flex: 1; margin: 1rem 0; overflow: hidden;
+      border-radius: 1px;
+    }
+    .c4-img {
+      width: 100%; height: 100%;
+      background: url('assets/cards/spatiu.png') center/cover no-repeat;
+      filter: grayscale(30%);
+    }
+    .c4-bottom {}
+    .c4-accent {
+      width: 1.8rem; height: 3px; background: #E8622A;
+      margin-bottom: 0.8rem;
+    }
+    .c4-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+      line-height: 1.05; color: #1a1a1a;
+      text-transform: uppercase;
+    }
+    .c4-date {
+      font-size: 0.52rem; font-weight: 300; letter-spacing: 0.14em;
+      color: #8a8a8a; margin-top: 0.5rem;
+    }
+
+    /* ─────────────────────────────────────────────────────
+       CARD 5 — Comunitate · "Cina Comunitară"
+       Style: warm terracotta, photo overlay, editorial
+    ───────────────────────────────────────────────────── */
+    .event-card--5 {
+      background: #c85a35;
+      display: flex; flex-direction: column;
+      position: relative; overflow: hidden;
+    }
+    .c5-photo {
+      position: absolute; inset: 0;
+      background: url('assets/cards/comunitate.png') center/cover no-repeat;
+      opacity: 0.25; mix-blend-mode: multiply;
+    }
+    .c5-content {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column;
+      height: 100%; padding: 1.6rem 1.4rem;
+      color: #fff;
+    }
+    .c5-header {
+      display: flex; justify-content: space-between; align-items: flex-start;
+    }
+    .c5-tag {
+      font-size: 0.5rem; font-weight: 500; letter-spacing: 0.22em;
+      text-transform: uppercase; color: rgba(255,255,255,0.7);
+    }
+    .c5-date-vert {
+      font-size: 0.5rem; letter-spacing: 0.12em; color: rgba(255,255,255,0.6);
+      writing-mode: vertical-rl; transform: rotate(180deg);
+    }
+    .c5-center { flex: 1; display: flex; align-items: center; justify-content: center; }
+    .c5-big {
+      font-size: clamp(3rem, 8vw, 5rem); font-weight: 700;
+      color: rgba(255,255,255,0.12); letter-spacing: -0.05em;
+      text-transform: uppercase; line-height: 0.9;
+      text-align: center; user-select: none;
+    }
+    .c5-bottom { margin-top: auto; }
+    .c5-line {
+      width: 100%; height: 1px;
+      background: rgba(255,255,255,0.3); margin-bottom: 0.8rem;
+    }
+    .c5-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(1.4rem, 3.5vw, 1.9rem);
+      line-height: 1.05; text-transform: uppercase;
+    }
+    .c5-desc {
+      font-size: 0.6rem; font-weight: 300; line-height: 1.5;
+      color: rgba(255,255,255,0.75); margin-top: 0.4rem;
+    }
+
+    /* ── Action buttons overlaid on each card (shown on hover/tap) ── */
+    .card-actions {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      padding: 1rem 1.2rem;
+      background: rgba(0,0,0,0.65);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex; gap: 0.5rem;
+      opacity: 0; pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 0.28s ease, transform 0.28s ease;
+      z-index: 10;
+    }
+    @media (hover: hover) {
+      .event-card:hover .card-actions {
+        opacity: 1; pointer-events: auto; transform: translateY(0);
+      }
+    }
+    .event-card.show-actions .card-actions {
+      opacity: 1; pointer-events: auto; transform: translateY(0);
+    }
+
+    .card-btn {
+      flex: 1;
+      padding: 0.7rem 0.6rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.58rem; font-weight: 500; letter-spacing: 0.14em;
+      text-transform: uppercase;
+      border: 1px solid rgba(255,255,255,0.6);
+      border-radius: 2px; cursor: pointer;
+      transition: background 0.22s ease, color 0.22s ease;
+      background: transparent; color: #fff; text-align: center;
+    }
+    .card-btn:hover { background: #fff; color: #1a1a1a; border-color: transparent; }
+    .card-btn--primary { background: rgba(255,255,255,0.92); color: #1a1a1a; border-color: transparent; }
+    .card-btn--primary:hover { background: #fff; }
+    .card-btn:disabled {
+      background: rgba(255,255,255,0.1) !important;
+      color: rgba(255,255,255,0.4) !important;
+      border-color: rgba(255,255,255,0.15) !important;
+      cursor: not-allowed;
+    }
+
+    /* ── Header Navigation ── */
+    .header-nav {
+      position: fixed; top: 2.4rem; left: 2.4rem; right: 2.4rem;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 100;
+      font-size: 0.68rem; font-weight: 500;
+      letter-spacing: 0.18em; text-transform: uppercase;
+    }
+    .header-nav__left, .header-nav__right { display: flex; gap: 2.4rem; align-items: center; }
+    .header-nav__link {
+      color: #8a8a8a; text-decoration: none;
+      transition: color 0.25s ease; cursor: pointer;
+      background: none; border: none;
+      font-family: inherit; font-size: inherit;
+      font-weight: inherit; letter-spacing: inherit;
+      text-transform: inherit; outline: none;
+    }
+    .header-nav__link:hover, .header-nav__link.is-active { color: #1a1a1a; }
+
+    /* ── Reservation Modal ── */
+    .modal-overlay {
+      position: fixed; inset: 0;
+      background: rgba(26,26,26,0.6);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      z-index: 500; opacity: 0; visibility: hidden;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.4s ease, visibility 0.4s step-end;
+    }
+    .modal-overlay.is-active {
+      opacity: 1; visibility: visible;
+      transition: opacity 0.4s ease, visibility 0s;
+    }
+    .modal-content {
+      background: #fff; color: #1a1a1a;
+      width: min(440px, 90vw); border-radius: 6px;
+      box-shadow: 0 24px 80px rgba(0,0,0,0.18);
+      padding: 3rem 2.5rem; position: relative;
+      translate: 0 20px;
+      transition: translate 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .modal-overlay.is-active .modal-content { translate: 0 0; }
+    .modal-close {
+      position: absolute; top: 1.2rem; right: 1.4rem;
+      font-size: 1.5rem; font-weight: 200; color: #8a8a8a;
+      background: none; border: none; cursor: pointer; transition: color 0.2s;
+    }
+    .modal-close:hover { color: #1a1a1a; }
+    .modal-title {
+      font-family: 'DM Serif Display', serif; font-size: 1.8rem;
+      font-weight: 400; margin-bottom: 0.4rem; line-height: 1.2;
+    }
+    .modal-sub {
+      font-size: 0.7rem; font-weight: 400; letter-spacing: 0.12em;
+      text-transform: uppercase; color: #8a8a8a; margin-bottom: 2rem;
+    }
+    .form-group { margin-bottom: 1.2rem; }
+    .form-label {
+      display: block; font-size: 0.65rem; font-weight: 500;
+      letter-spacing: 0.12em; text-transform: uppercase;
+      color: #8a8a8a; margin-bottom: 0.4rem;
+    }
+    .form-input {
+      width: 100%; padding: 0.85rem 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.8rem;
+      border: 1px solid #e0bebb; border-radius: 4px;
+      background: #faf9f8; color: #1a1a1a; outline: none;
+      transition: border-color 0.25s;
+    }
+    .form-input:focus { border-color: #1a1a1a; }
+    .submit-btn {
+      width: 100%; padding: 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: 0.72rem; font-weight: 500;
+      letter-spacing: 0.14em; text-transform: uppercase;
+      background: #1a1a1a; color: #fff; border: none;
+      border-radius: 4px; cursor: pointer; margin-top: 1rem;
+      transition: background 0.3s;
+    }
+    .submit-btn:hover { background: #333; }
+    .success-state { display: none; text-align: center; padding: 1.5rem 0; }
+    .success-icon { font-size: 2.5rem; color: #245845; margin-bottom: 1rem; }
+    .success-title { font-family: 'DM Serif Display', serif; font-size: 1.6rem; margin-bottom: 0.5rem; }
+    .success-desc { font-size: 0.8rem; color: #666; font-weight: 300; }
+
+    /* ── About Modal ── */
+    .about-modal {
+      position: fixed; inset: 0;
+      background: rgba(26,26,26,0.4);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      z-index: 1000; opacity: 0; visibility: hidden;
+      display: flex; align-items: center; justify-content: center;
+      transition: opacity 0.4s ease, visibility 0.4s step-end;
+    }
+    .about-modal.is-open { opacity: 1; visibility: visible; transition: opacity 0.4s ease, visibility 0s; }
+    .about-modal__inner {
+      background: #fff; color: #000; width: min(540px, 90vw);
+      border-radius: 6px; box-shadow: 0 24px 80px rgba(0,0,0,0.15);
+      padding: 4rem 3rem; position: relative;
+      translate: 0 20px; transition: translate 0.4s cubic-bezier(0.16,1,0.3,1);
+    }
+    .about-modal.is-open .about-modal__inner { translate: 0 0; }
+    .about-modal__close {
+      position: absolute; top: 1.5rem; right: 1.8rem;
+      font-size: 1.5rem; font-weight: 200; color: #8a8a8a;
+      background: none; border: none; cursor: pointer;
+      transition: color 0.2s; outline: none;
+    }
+    .about-modal__close:hover { color: #000; }
+    .about-modal__title { font-size: 2rem; font-weight: 500; letter-spacing: -0.01em; margin-bottom: 0.2rem; }
+    .about-modal__sub { font-size: 0.68rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8a8a; margin-bottom: 2.2rem; }
+    .about-modal__body p { font-size: 0.82rem; font-weight: 300; line-height: 1.6; color: #444; margin-bottom: 1.2rem; }
+    .about-modal__links { display: flex; gap: 1.6rem; margin-top: 2.2rem; border-top: 1px solid #eee; padding-top: 1.5rem; }
+    .about-modal__ext-link { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: #000; text-decoration: none; transition: color 0.2s; }
+    .about-modal__ext-link:hover { color: #8a8a8a; }
+
+    @media (max-width: 960px) {
+      .header-nav { top: 2rem; left: 2rem; right: 2rem; font-size: 0.65rem; }
+    }
+    @media (max-width: 600px) {
+      .header-nav { position: absolute; flex-direction: column; align-items: flex-start; gap: 0.8rem; }
+      .header-nav__right { margin-top: 0.4rem; flex-wrap: wrap; gap: 1.2rem; }
+      .header-nav__left { gap: 1.2rem; }
+      .cards-stack { width: 240px; height: 350px; }
+      .event-card--1 { width: 160px; height: 234px; }
+      .event-card--2 { width: 181px; height: 264px; }
+      .event-card--3 { width: 201px; height: 293px; }
+      .event-card--4 { width: 221px; height: 323px; }
+      .event-card--5 { width: 240px; height: 350px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Navigation -->
+  <header class="header-nav" role="banner">
+    <div class="header-nav__left">
+      <a href="index.html" class="header-nav__link">← Hartă</a>
+      <button class="header-nav__link" id="nav-about">Despre</button>
+    </div>
+    <div class="header-nav__right">
+      <a href="menu.html"    class="header-nav__link">Meniu</a>
+      <a href="events.html"  class="header-nav__link is-active">Evenimente</a>
+      <a href="contact.html" class="header-nav__link">Contact</a>
+      <a href="#"            class="header-nav__link">Autentificare</a>
+    </div>
+  </header>
+
+  <div class="scroll-indicator" id="page-counter">1 / 5</div>
+
+  <main class="scroll-track">
+    <div class="stack-container">
+      <img src="assets/bg-logo.png" alt="" class="bg-blueprint" />
+
+      <div class="cards-stack" id="cards-deck">
+
+        <!-- CARD 5 — Comunitate (bottom of pile) -->
+        <div class="event-card event-card--5" id="card-event-5" style="z-index:1;">
+          <div class="c5-photo"></div>
+          <div class="c5-content">
+            <div class="c5-header">
+              <span class="c5-tag">Comunitate</span>
+              <span class="c5-date-vert">16 Iul · 20:00</span>
+            </div>
+            <div class="c5-center">
+              <div class="c5-big">CINA</div>
+            </div>
+            <div class="c5-bottom">
+              <div class="c5-line"></div>
+              <h2 class="c5-title">Cina Comunitară</h2>
+              <p class="c5-desc">Experiență gourmet privată cu meniu fix de 3 preparate și wine pairing.</p>
+            </div>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn card-btn--primary reserve-trigger" data-event-id="event-5" data-event-title="Cina Comunitară">Rezervă</button>
+            <button class="card-btn calendar-trigger" data-event-id="event-5">+ Calendar</button>
+          </div>
+        </div>
+
+        <!-- CARD 4 — Design de Obiect -->
+        <div class="event-card event-card--4" id="card-event-4" style="z-index:2;">
+          <div class="c4-top">
+            <span class="c4-tag">Masterclass</span>
+            <span class="c4-num">04</span>
+          </div>
+          <div class="c4-img-wrap">
+            <div class="c4-img"></div>
+          </div>
+          <div class="c4-bottom">
+            <div class="c4-accent"></div>
+            <h2 class="c4-title">Design de Obiect</h2>
+            <p class="c4-date">09 Iulie · 18:30 · Alai Hub</p>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn card-btn--primary reserve-trigger" data-event-id="event-4" data-event-title="Design de Obiect">Rezervă</button>
+            <button class="card-btn calendar-trigger" data-event-id="event-4">+ Calendar</button>
+          </div>
+        </div>
+
+        <!-- CARD 3 — Ceramică Utilitară -->
+        <div class="event-card event-card--3" id="card-event-3" style="z-index:3;">
+          <div class="c3-photo"></div>
+          <div class="c3-text">
+            <div class="c3-number">03</div>
+            <div class="c3-main">
+              <p class="c3-tag">Atelier</p>
+              <h2 class="c3-title">Ceramică Utilitară</h2>
+              <p class="c3-desc">Tehnici manuale de modelare și finisare a vaselor utilitare.</p>
+            </div>
+            <p class="c3-date">02 Iulie · 16:00</p>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn card-btn--primary reserve-trigger" data-event-id="event-3" data-event-title="Ceramică Utilitară">Rezervă</button>
+            <button class="card-btn calendar-trigger" data-event-id="event-3">+ Calendar</button>
+          </div>
+        </div>
+
+        <!-- CARD 2 — Melodii de Seară -->
+        <div class="event-card event-card--2" id="card-event-2" style="z-index:4;">
+          <div class="c2-img"></div>
+          <div class="c2-content">
+            <div class="c2-tag">
+              <span>Concert Acustic</span>
+              <span>25 Iun · 20:30</span>
+            </div>
+            <h2 class="c2-title">Melodii de Seară</h2>
+            <p class="c2-sub">Jazz intim · Viniluri · Degustare de vinuri</p>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn card-btn--primary reserve-trigger" data-event-id="event-2" data-event-title="Melodii de Seară">Rezervă</button>
+            <button class="card-btn calendar-trigger" data-event-id="event-2">+ Calendar</button>
+          </div>
+        </div>
+
+        <!-- CARD 1 — Lumină și Formă (top of pile) -->
+        <div class="event-card event-card--1" id="card-event-1" style="z-index:5;">
+          <div class="c1-photo"></div>
+          <div class="c1-bottom">
+            <div class="c1-label">
+              <span>Vernisaj</span>
+              <span>18 Iun 2026</span>
+            </div>
+            <h2 class="c1-title">Lumină<br>și Formă</h2>
+            <p class="c1-date">19:00 · Alai Hub, Cluj-Napoca</p>
+          </div>
+          <div class="card-actions">
+            <button class="card-btn card-btn--primary reserve-trigger" data-event-id="event-1" data-event-title="Lumină și Formă">Rezervă</button>
+            <button class="card-btn calendar-trigger" data-event-id="event-1">+ Calendar</button>
+          </div>
+        </div>
+
+      </div><!-- /.cards-stack -->
+    </div>
+  </main>
+
+  <!-- Reservation Modal -->
+  <div class="modal-overlay" id="reserve-modal">
+    <div class="modal-content">
+      <button class="modal-close" id="modal-close">×</button>
+      <div id="form-container">
+        <h2 class="modal-title">Rezervă un loc</h2>
+        <p class="modal-sub" id="modal-event-title">Eveniment</p>
+        <form id="reserve-form">
+          <input type="hidden" id="modal-event-id" />
+          <div class="form-group">
+            <label class="form-label" for="user-name">Nume complet</label>
+            <input class="form-input" type="text" id="user-name" required placeholder="ex. Radu Popescu" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="user-email">Email</label>
+            <input class="form-input" type="email" id="user-email" required placeholder="ex. name@domain.com" />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="user-phone">Telefon</label>
+            <input class="form-input" type="tel" id="user-phone" required placeholder="ex. 07xx xxx xxx" />
+          </div>
+          <button type="submit" class="submit-btn">Trimite Înscrierea</button>
+        </form>
+      </div>
+      <div class="success-state" id="success-container">
+        <div class="success-icon">✓</div>
+        <h2 class="success-title">Locul tău este rezervat!</h2>
+        <p class="success-desc">Ai primit detaliile confirmării pe adresa de e-mail.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    const EVENT_DATA = {
+      'event-1': { title: 'Vernisaj: Lumina si Forma',         desc: 'Vernisajul expozitiei Lumina si Forma la Alai Hub.',                      date: '2026-06-18T19:00:00', dur: 2   },
+      'event-2': { title: 'Concert Acustic: Melodii de Seara', desc: 'Concert acustic intim de jazz si auditii vinil la Alai Hub.',              date: '2026-06-25T20:30:00', dur: 2.5 },
+      'event-3': { title: 'Atelier: Ceramica Utilitara',       desc: 'Atelier practic de modelaj manual ceramica utilitara la Alai Hub.',       date: '2026-07-02T16:00:00', dur: 3   },
+      'event-4': { title: 'Masterclass: Design de Obiect',     desc: 'Masterclass despre designul de obiect si iluminatul sculptural.',          date: '2026-07-09T18:30:00', dur: 2   },
+      'event-5': { title: 'Cina Comunitara Alai Hub',          desc: 'Cina de comunitate cu meniu degustare de sezon la Alai Hub.',             date: '2026-07-16T20:00:00', dur: 3   }
+    };
+
+    /* ═══════════════════════════════════════════
+       INSTANT CARD DISMISS
+       deck[0] = card 1 (front, smallest, z-index 5)
+       deck[4] = card 5 (back, biggest, z-index 1)
+       On scroll DOWN → hide front card instantly (no transition)
+       On scroll UP   → restore last hidden card instantly
+    ═══════════════════════════════════════════ */
+    const deck = [
+      document.getElementById('card-event-1'),
+      document.getElementById('card-event-2'),
+      document.getElementById('card-event-3'),
+      document.getElementById('card-event-4'),
+      document.getElementById('card-event-5'),
+    ];
+    const numCards = deck.length;
+    const counter  = document.getElementById('page-counter');
+
+    let topIndex = 0; // index of current front card in deck[]
+
+    function updateCounter() {
+      if (topIndex >= numCards) {
+        counter.textContent = `— / ${numCards}`;
+      } else {
+        counter.textContent = `${topIndex + 1} / ${numCards}`;
+      }
+    }
+
+    function dismissTop() {
+      if (topIndex >= numCards) return;
+      deck[topIndex].style.display = 'none';
+      topIndex++;
+      updateCounter();
+    }
+
+    function restoreTop() {
+      if (topIndex <= 0) return;
+      topIndex--;
+      deck[topIndex].style.display = '';
+      updateCounter();
+    }
+
+    updateCounter();
+
+    /* Scroll wheel — instant dismiss, debounced */
+    let lastWheel = 0;
+    window.addEventListener('wheel', e => {
+      e.preventDefault();
+      const now = Date.now();
+      if (now - lastWheel < 280) return;
+      lastWheel = now;
+      if (e.deltaY > 4)  dismissTop();
+      else if (e.deltaY < -4) restoreTop();
+    }, { passive: false });
+
+    /* Touch swipe */
+    let ty0 = 0;
+    window.addEventListener('touchstart', e => { ty0 = e.touches[0].clientY; }, { passive: true });
+    window.addEventListener('touchend', e => {
+      const d = e.changedTouches[0].clientY - ty0;
+      if (Math.abs(d) > 48) {
+        if (d < 0) dismissTop();
+        else       restoreTop();
+      }
+    });
+
+    /* Keyboard */
+    window.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' || e.key === 'ArrowRight') dismissTop();
+      if (e.key === 'ArrowUp'   || e.key === 'ArrowLeft')  restoreTop();
+    });
+
+    /* ═════ Calendar ════ */
+    document.querySelectorAll('.calendar-trigger').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        const d = EVENT_DATA[btn.dataset.eventId];
+        if (!d) return;
+        const s = new Date(d.date), en = new Date(s.getTime() + d.dur * 3600000);
+        const f = dt => dt.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z';
+        const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Alai Hub//EN',
+          'BEGIN:VEVENT',`UID:${Date.now()}@alaihub.ro`,`DTSTAMP:${f(new Date())}`,
+          `DTSTART:${f(s)}`,`DTEND:${f(en)}`,`SUMMARY:${d.title}`,`DESCRIPTION:${d.desc}`,
+          'LOCATION:Alai Hub, Cluj-Napoca','END:VEVENT','END:VCALENDAR'].join('\r\n');
+        const a = Object.assign(document.createElement('a'), {
+          href: URL.createObjectURL(new Blob([ics],{type:'text/calendar'})),
+          download: d.title.replace(/[\s:]+/g,'_')+'.ics'
+        });
+        document.body.append(a); a.click(); a.remove();
+      });
+    });
+
+    /* ═════ Tap to show actions ════ */
+    deck.forEach(card => {
+      card.addEventListener('click', e => {
+        if (e.target.closest('.card-actions')) return;
+        const had = card.classList.contains('show-actions');
+        deck.forEach(c => c.classList.remove('show-actions'));
+        if (!had) { card.classList.add('show-actions'); e.stopPropagation(); }
+      });
+    });
+    document.addEventListener('click', () => deck.forEach(c => c.classList.remove('show-actions')));
+
+    /* ═════ Reservation modal ════ */
+    const modal    = document.getElementById('reserve-modal');
+    const mClose   = document.getElementById('modal-close');
+    const mId      = document.getElementById('modal-event-id');
+    const mTitle   = document.getElementById('modal-event-title');
+    const mForm    = document.getElementById('form-container');
+    const mSuccess = document.getElementById('success-container');
+    const rForm    = document.getElementById('reserve-form');
+
+    (function loadReserved() {
+      document.querySelectorAll('.reserve-trigger').forEach(b => {
+        if (localStorage.getItem('reservation-'+b.dataset.eventId)) {
+          b.textContent = 'Rezervat ✓'; b.disabled = true;
+        }
+      });
+    })();
+
+    document.querySelectorAll('.reserve-trigger').forEach(btn => {
+      btn.addEventListener('click', e => {
+        e.stopPropagation();
+        mId.value = btn.dataset.eventId;
+        mTitle.textContent = btn.dataset.eventTitle;
+        mForm.style.display = 'block'; mSuccess.style.display = 'none';
+        rForm.reset(); modal.classList.add('is-active');
+      });
+    });
+
+    const closeModal = () => { modal.classList.remove('is-open','is-active'); };
+    mClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+    rForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const id = mId.value;
+      localStorage.setItem('reservation-'+id, 'true');
+      const b = document.querySelector(`.reserve-trigger[data-event-id="${id}"]`);
+      if (b) { b.textContent = 'Rezervat ✓'; b.disabled = true; }
+      mForm.style.display = 'none'; mSuccess.style.display = 'block';
+      setTimeout(closeModal, 2500);
+    });
+  </script>
+
+  <!-- About Modal -->
+  <div id="about-modal" class="about-modal" role="dialog" aria-modal="true" aria-label="Despre Alai Hub" aria-hidden="true">
+    <div class="about-modal__inner">
+      <button class="about-modal__close" id="about-close" aria-label="Închide fereastra Despre">×</button>
+      <h2 class="about-modal__title">Alai Hub</h2>
+      <p class="about-modal__sub">Spațiu creativ / Craiova</p>
+      <div class="about-modal__body">
+        <p>Bine ați venit la ALAI HUB Craiova, spațiul cultural vibrant unde arta, comunitatea și creativitatea se întâlnesc. Găzduim expoziții de artă contemporană, ateliere interactive, spectacole live și evenimente culturale unice. Este locul ideal pentru artiști locali și iubitori de frumos, o comunitate deschisă care inspiră, educă și transformă scena culturală.</p>
+      </div>
+      <div class="about-modal__links">
+        <a href="https://www.instagram.com/spatiul_alai_hub/" target="_blank" rel="noopener noreferrer" class="about-modal__ext-link">Instagram ↗</a>
+        <a href="contact.html" class="about-modal__ext-link">Contact ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+    const am = document.getElementById('about-modal');
+    const ao = document.getElementById('nav-about');
+    const ac = document.getElementById('about-close');
+    if (ao && am && ac) {
+      ao.addEventListener('click', () => { am.classList.add('is-open'); am.removeAttribute('aria-hidden'); ao.setAttribute('aria-expanded','true'); ac.focus(); });
+      ac.addEventListener('click', () => { am.classList.remove('is-open'); am.setAttribute('aria-hidden','true'); ao.setAttribute('aria-expanded','false'); ao.focus(); });
+      am.addEventListener('click', e => { if (e.target === am) { am.classList.remove('is-open'); am.setAttribute('aria-hidden','true'); } });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && am.classList.contains('is-open')) { am.classList.remove('is-open'); am.setAttribute('aria-hidden','true'); } });
+    }
+  </script>
+
+</body>
+</html>

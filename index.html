@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alai Hub — spațiu creativ în Cluj-Napoca. Ateliere, expoziții, evenimente, comunitate și rezidențe artistice." />
+  <title>Alai Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;1,9..40,200;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════
+       LOADER SCREEN
+  ═══════════════════════════════════════════════ -->
+  <div id="loader" class="loader" aria-label="Se încarcă…">
+    <div class="loader__gif-wrap">
+      <img id="loaderGif" class="loader__gif" src="assets/loader.gif" alt="Animație de încărcare" />
+    </div>
+    <div class="loader__scrim"></div>
+    <div class="loader__brand">ALAI HUB</div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       MAIN SITE
+  ═══════════════════════════════════════════════ -->
+  <main id="site" class="site" aria-hidden="true">
+
+    <!-- Background Logo Watermark -->
+    <div class="bg-logo" aria-hidden="true">
+      <img src="assets/bg-logo.png" alt="" />
+    </div>
+
+    <!-- Drag Canvas -->
+    <div id="canvas" class="canvas" role="main" aria-label="Tablă de proiecte Alai Hub">
+
+      <!-- ── CARD 1 — Events ── -->
+      <a href="events.html" class="card card--a" id="card-events"
+         data-label="Evenimente" aria-label="Pagina Evenimente">
+        <div class="card__img-wrap">
+          <img src="assets/cards/events.png" alt="Evenimente la Alai Hub" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Evenimente</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 2 — Ateliere ── -->
+      <a href="ateliere.html" class="card card--e" id="card-ateliere"
+         data-label="Ateliere" aria-label="Pagina Ateliere">
+        <div class="card__img-wrap">
+          <img src="assets/cards/ateliere.png" alt="Ateliere creative" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Ateliere</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 3 — Galerie ── -->
+      <a href="galerie.html" class="card card--d" id="card-galerie"
+         data-label="Galerie" aria-label="Pagina Galerie">
+        <div class="card__img-wrap">
+          <img src="assets/cards/galerie.png" alt="Galerie de artă" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Galerie</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 4 — Comunitate ── -->
+      <a href="comunitate.html" class="card card--b" id="card-comunitate"
+         data-label="Comunitate" aria-label="Pagina Comunitate">
+        <div class="card__img-wrap">
+          <img src="assets/cards/comunitate.png" alt="Comunitate Alai Hub" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Comunitate</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 5 — Bar ── -->
+      <a href="menu.html" class="card card--e" id="card-bar"
+         data-label="Bar & Lounge" aria-label="Pagina Bar">
+        <div class="card__img-wrap">
+          <img src="assets/cards/bar.png" alt="Bar și lounge Alai Hub" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Bar &amp; Lounge</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 6 — Muzică ── -->
+      <a href="muzica.html" class="card card--b" id="card-muzica"
+         data-label="Muzică" aria-label="Pagina Muzică">
+        <div class="card__img-wrap">
+          <img src="assets/cards/muzica.png" alt="Scene muzicale la Alai Hub" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Muzică</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 7 — Rezidențe ── -->
+      <a href="rezidenta.html" class="card card--d" id="card-rezidenta"
+         data-label="Rezidențe" aria-label="Pagina Rezidențe artistice">
+        <div class="card__img-wrap">
+          <img src="assets/cards/rezidenta.png" alt="Rezidențe artistice" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Rezidențe</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 8 — Spațiu ── -->
+      <a href="spatiu.html" class="card card--c" id="card-spatiu"
+         data-label="Spațiu de Închiriat" aria-label="Pagina Spațiu de Închiriat">
+        <div class="card__img-wrap">
+          <img src="assets/cards/spatiu.png" alt="Spațiu de închiriat" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Spațiu de Închiriat</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 9 — Contact ── -->
+      <a href="contact.html" class="card card--f" id="card-contact"
+         data-label="Contact" aria-label="Pagina Contact">
+        <div class="card__img-wrap">
+          <img src="assets/cards/contact.png" alt="Contactează-ne" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Contact</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 10 — Instagram ── -->
+      <a href="https://www.instagram.com/spatiul_alai_hub/" class="card card--a" id="card-instagram"
+         target="_blank" rel="noopener noreferrer" data-label="Instagram" aria-label="Profilul de Instagram">
+        <div class="card__img-wrap">
+          <img src="assets/cards/instagram.png" alt="Instagram Alai Hub" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Instagram</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 11 — Sculptură ── -->
+      <a href="sculpture.html" class="card card--b" id="card-sculpture"
+         data-label="Sculptură" aria-label="Pagina Sculptură">
+        <div class="card__img-wrap">
+          <img src="assets/cards/sculpture.jpg" alt="Atelierul de Sculptură" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Sculptură</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 12 — Ilustrație ── -->
+      <a href="ilustratie.html" class="card card--c" id="card-face"
+         data-label="Ilustrație" aria-label="Pagina Expoziții de Ilustrație">
+        <div class="card__img-wrap">
+          <img src="assets/cards/face.jpg" alt="Expoziții de Ilustrație" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Ilustrație</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 13 — Design Vizual ── -->
+      <a href="design.html" class="card card--d" id="card-abstract"
+         data-label="Design Vizual" aria-label="Pagina Design & Compoziție">
+        <div class="card__img-wrap">
+          <img src="assets/cards/abstract.jpg" alt="Design & Compoziție" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Design Vizual</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 14 — Print & Poster ── -->
+      <a href="sun-collection.html" class="card card--e" id="card-sun-collection"
+         data-label="Print & Poster" aria-label="Pagina Grafică Tipărită">
+        <div class="card__img-wrap">
+          <img src="assets/cards/sun-collection.jpg" alt="Grafică Tipărită" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Print &amp; Poster</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 15 — Colaj & Culoare ── -->
+      <a href="colaj.html" class="card card--f" id="card-matisse"
+         data-label="Colaj & Culoare" aria-label="Pagina Ateliere de Colaj">
+        <div class="card__img-wrap">
+          <img src="assets/cards/matisse.jpg" alt="Ateliere de Colaj" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Colaj &amp; Culoare</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 16 — Ceramică ── -->
+      <a href="ceramica.html" class="card card--b" id="card-clay-cup"
+         data-label="Ceramică" aria-label="Pagina Ceramică & Modelaj">
+        <div class="card__img-wrap">
+          <img src="assets/cards/clay-cup.jpg" alt="Ceramică & Modelaj" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Ceramică</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+      <!-- ── CARD 17 — Design de Obiect ── -->
+      <a href="design-obiect.html" class="card card--c" id="card-noguchi"
+         data-label="Design de Obiect" aria-label="Pagina Design Interior">
+        <div class="card__img-wrap">
+          <img src="assets/cards/noguchi.jpg" alt="Design Interior" loading="lazy" />
+        </div>
+        <div class="card__footer">
+          <span class="card__label">Design de Obiect</span>
+          <span class="card__arrow">↗</span>
+        </div>
+      </a>
+
+
+    </div><!-- /canvas -->
+
+    <!-- ── UI Chrome ── -->
+    <div class="chrome chrome--bl" id="chrome-brand">
+      <span class="chrome__brand">ALAI HUB</span>
+    </div>
+
+    <nav class="chrome chrome--br" id="chrome-nav" aria-label="Navigare secundară">
+      <a href="menu.html" class="chrome__link" id="nav-menu">meniu</a>
+      <a href="events.html" class="chrome__link" id="nav-events">evenimente</a>
+      <a href="contact.html" class="chrome__link" id="nav-contact">contact</a>
+      <button class="chrome__link chrome__link--btn" id="nav-about" aria-expanded="false"
+              aria-controls="about-modal">despre</button>
+    </nav>
+
+    <!-- ── Drag Hint ── -->
+    <div class="drag-hint" id="drag-hint" aria-hidden="true">
+      <span>trage să explorezi</span>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════════
+       ABOUT MODAL
+  ═══════════════════════════════════════════════ -->
+  <div id="about-modal" class="about-modal" role="dialog" aria-modal="true"
+       aria-label="Despre Alai Hub" aria-hidden="true">
+    <div class="about-modal__inner">
+      <button class="about-modal__close" id="about-close" aria-label="Închide fereastra Despre">×</button>
+      <div class="about-modal__content">
+        <h1 class="about-modal__title">Alai Hub</h1>
+        <p class="about-modal__sub">Spațiu creativ / Craiova</p>
+        <div class="about-modal__body">
+          <p>Bine ați venit la ALAI HUB Craiova, spațiul cultural vibrant unde arta, comunitatea și creativitatea se întâlnesc. Găzduim expoziții de artă contemporană, ateliere interactive, spectacole live și evenimente culturale unice. Este locul ideal pentru artiști locali și iubitori de frumos, o comunitate deschisă care inspiră, educă și transformă scena culturală.</p>
+        </div>
+        <div class="about-modal__links">
+          <a href="https://www.instagram.com/spatiul_alai_hub/" target="_blank" rel="noopener noreferrer"
+             class="about-modal__ext-link">Instagram ↗</a>
+          <a href="contact.html" class="about-modal__ext-link">Contact ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════
+       CONTENT OVERLAY (bradyperron-style in-page detail)
+  ═══════════════════════════════════════════════ -->
+  <div id="content-overlay" class="content-overlay" role="dialog"
+       aria-modal="true" aria-hidden="true" aria-label="Detalii">
+
+    <!-- Background watermark -->
+    <div class="content-overlay__bg" aria-hidden="true"></div>
+
+    <!-- Close -->
+    <button class="content-overlay__close" id="overlay-close"
+            aria-label="Închide">×</button>
+
+    <!-- Split layout -->
+    <div class="content-overlay__layout">
+
+      <!-- Left: text -->
+      <div class="content-overlay__body">
+        <!-- EXIT: prominent back button at top of body -->
+        <button class="content-overlay__back" id="overlay-back"
+                aria-label="Închide detaliile">
+          <span class="content-overlay__back-arrow">←</span>
+          <span>Înapoi</span>
+        </button>
+        <p class="content-overlay__label" id="overlay-label"></p>
+        <h2 class="content-overlay__title" id="overlay-title"></h2>
+        <p class="content-overlay__desc" id="overlay-desc"></p>
+        <a class="content-overlay__cta" id="overlay-cta" href="#">
+          Află mai mult ↗
+        </a>
+      </div>
+
+      <!-- Right: hero image -->
+      <div class="content-overlay__hero">
+        <img id="overlay-img" src="" alt="" />
+      </div>
+
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

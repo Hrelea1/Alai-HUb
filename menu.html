@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Meniul Alai Hub — preparate culinare și selecție de vinuri în Cluj-Napoca." />
+  <title>Meniu — Alai Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,200;1,9..40,300&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ── Back button (Chrome style) ── */
+    .back-btn {
+      position: fixed;
+      top: 2.4rem;
+      left: 2.4rem;
+      z-index: 100;
+      font-size: 0.65rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #8a8a8a;
+      text-decoration: none;
+      transition: color 0.25s ease, transform 0.25s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .back-btn:hover {
+      color: #000000;
+      transform: translateX(-2px);
+    }
+
+    /* ── Page Layout ── */
+    .menu-container {
+      display: grid;
+      grid-template-columns: 40% 60%;
+      min-height: 100vh;
+      padding: 8rem 5rem 6rem 0;
+    }
+
+    /* Left area: Clean negative space */
+    .menu-left-space {
+      position: relative;
+    }
+
+    /* Right area: Minimalist menu grid */
+    .menu-right-content {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: 1fr 120px 100px;
+      column-gap: 2.4rem;
+      row-gap: 1.6rem;
+      max-width: 800px;
+      width: 100%;
+    }
+
+    /* Headers */
+    .grid-header {
+      font-size: 0.8rem;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding-bottom: 0.8rem;
+    }
+
+    .grid-header--right {
+      text-align: right;
+    }
+
+    /* Divider */
+    .grid-divider {
+      grid-column: 1 / span 3;
+      height: 1px;
+      background-color: #000000;
+      margin-bottom: 0.8rem;
+    }
+
+    /* Menu Items */
+    .menu-item-info {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .menu-item-name {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #000000;
+      margin: 0;
+    }
+
+    .menu-item-desc {
+      font-size: 0.75rem;
+      font-weight: 300;
+      color: #666666;
+      margin: 0;
+      line-height: 1.45;
+    }
+
+    .menu-item-size {
+      font-size: 0.82rem;
+      font-weight: 300;
+      letter-spacing: 0.05em;
+      color: #666666;
+      text-align: right;
+      align-self: start;
+      padding-top: 0.1rem;
+    }
+
+    .menu-item-price {
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      color: #000000;
+      text-align: right;
+      align-self: start;
+      padding-top: 0.1rem;
+    }
+
+    /* ── Responsive Styling ── */
+    @media (max-width: 1024px) {
+      .menu-container {
+        grid-template-columns: 1fr;
+        padding: 7rem 2.4rem 5rem 2.4rem;
+      }
+
+      .menu-left-space {
+        display: none;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .back-btn {
+        top: 2rem;
+        left: 2rem;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr 80px 70px;
+        column-gap: 1rem;
+        row-gap: 1.4rem;
+      }
+
+      .grid-header {
+        font-size: 0.72rem;
+        letter-spacing: 0.1em;
+      }
+
+      .menu-item-name {
+        font-size: 0.75rem;
+      }
+
+      .menu-item-desc {
+        font-size: 0.7rem;
+      }
+
+      .menu-item-size,
+      .menu-item-price {
+        font-size: 0.75rem;
+      }
+    }
+
+    /* ── Header Navigation ── */
+    .header-nav {
+      position: fixed;
+      top: 2.4rem;
+      left: 2.4rem;
+      right: 2.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .header-nav__left,
+    .header-nav__right {
+      display: flex;
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    .header-nav__link {
+      color: #8a8a8a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      outline: none;
+    }
+
+    .header-nav__link:hover,
+    .header-nav__link.is-active {
+      color: #000000;
+    }
+
+    /* ── About Modal ── */
+    .about-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 26, 26, 0.4);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.4s ease, visibility 0.4s step-end;
+    }
+
+    .about-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.4s ease, visibility 0s;
+    }
+
+    .about-modal__inner {
+      background: #ffffff;
+      color: #000000;
+      width: min(540px, 90vw);
+      border-radius: 6px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.15);
+      padding: 4rem 3rem;
+      position: relative;
+      translate: 0 20px;
+      transition: translate 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .about-modal.is-open .about-modal__inner {
+      translate: 0 0;
+    }
+
+    .about-modal__close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.8rem;
+      font-size: 1.5rem;
+      font-weight: 200;
+      color: #8a8a8a;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      outline: none;
+    }
+
+    .about-modal__close:hover {
+      color: #000000;
+    }
+
+    .about-modal__title {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.2rem;
+    }
+
+    .about-modal__sub {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8a8a8a;
+      margin-bottom: 2.2rem;
+    }
+
+    .about-modal__body p {
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: #444444;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-modal__links {
+      display: flex;
+      gap: 1.6rem;
+      margin-top: 2.2rem;
+      border-top: 1px solid #eeeeee;
+      padding-top: 1.5rem;
+    }
+
+    .about-modal__ext-link {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #000000;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .about-modal__ext-link:hover {
+      color: #8a8a8a;
+    }
+
+    @media (max-width: 960px) {
+      .header-nav {
+        top: 2rem;
+        left: 2rem;
+        right: 2rem;
+        font-size: 0.65rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-nav {
+        position: absolute;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+
+      .header-nav__right {
+        margin-top: 0.4rem;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+      }
+
+      .header-nav__left {
+        gap: 1.2rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header Navigation -->
+  <header class="header-nav" role="banner">
+    <div class="header-nav__left">
+      <a href="index.html" class="header-nav__link">← Hartă</a>
+      <button class="header-nav__link" id="nav-about">Despre</button>
+    </div>
+    <div class="header-nav__right">
+      <a href="menu.html" class="header-nav__link is-active">Meniu</a>
+      <a href="events.html" class="header-nav__link">Evenimente</a>
+      <a href="contact.html" class="header-nav__link">Contact</a>
+      <a href="#" class="header-nav__link">Autentificare</a>
+    </div>
+  </header>
+
+  <!-- Main Grid Wrapper -->
+  <main class="menu-container">
+
+    <!-- Left column: negative space -->
+    <div class="menu-left-space"></div>
+
+    <!-- Right column: the menu table -->
+    <div class="menu-right-content">
+      <div class="menu-grid">
+
+        <!-- Headers -->
+        <div class="grid-header">Item</div>
+        <div class="grid-header grid-header--right">Size (g)</div>
+        <div class="grid-header grid-header--right">Price</div>
+
+        <!-- Thin divider line -->
+        <div class="grid-divider"></div>
+
+        <!-- Starters -->
+        <div class="menu-item-info">
+          <h3 class="menu-item-name">Supă cremă de topinambur</h3>
+          <p class="menu-item-desc">trufe negre de Transilvania, chipsuri crocante de parmezan</p>
+        </div>
+        <div class="menu-item-size">220g</div>
+        <div class="menu-item-price">50 RON</div>
+
+        <div class="menu-item-info">
+          <h3 class="menu-item-name">Tartar de sfeclă roșie</h3>
+          <p class="menu-item-desc">cremă fină de brânză de capră, nuci caramelizate, ulei de mărar</p>
+        </div>
+        <div class="menu-item-size">180g</div>
+        <div class="menu-item-price">45 RON</div>
+
+        <div class="menu-item-info">
+          <h3 class="menu-item-name">Măsline marinate</h3>
+          <p class="menu-item-desc">măsline Kalamata infuzate cu coajă de citrice, cimbru proaspăt și usturoi copt</p>
+        </div>
+        <div class="menu-item-size">150g</div>
+        <div class="menu-item-price">28 RON</div>
+
+        <!-- Mains -->
+        <div class="menu-item-info">
+          <h3 class="menu-item-name">Obraz de vită gătit lent</h3>
+          <p class="menu-item-desc">piure catifelat de țelină afumată, ciuperci sălbatice de pădure, sos demi-glace</p>
+        </div>
+        <div class="menu-item-size">300g</div>
+        <div class="menu-item-price">95 RON</div>
+
+        <div class="menu-item-info">
+          <h3 class="menu-item-name">File de păstrăv de munte</h3>
+          <p class="menu-item-desc">piure de conopidă coaptă, sos cremos de vin alb și leurdă proaspătă</p>
+        </div>
+        <div class="menu-item-size">280g</div>
+        <div class="menu-item-price">85 RON</div>
+
+        <div class="menu-item-info">
+          <h3 class="menu-item-name">Gnocchi cu hribi</h3>
+          <p class="menu-item-desc">gnocchi de casă, hribi sotați, sparanghel tânăr, emulsie de usturoi copt și parmezan
+          </p>
+        </div>
+        <div class="menu-item-size">250g</div>
+        <div class="menu-item-price">75 RON</div>
+
+        <!-- Desserts -->
+        <div class="menu-item-info">
+          <h3 class="menu-item-name">Tartă cu ciocolată neagră</h3>
+          <p class="menu-item-desc">ganache intens de ciocolată, sare marină Maldon, sorbet revigorant de zmeură</p>
+        </div>
+        <div class="menu-item-size">120g</div>
+        <div class="menu-item-price">40 RON</div>
+
+        <div class="menu-item-info">
+          <h3 class="menu-item-name">Mousse de cătină</h3>
+          <p class="menu-item-desc">mousse aerat de cătină, miere polifloră locală, crumble crocant de migdale</p>
+        </div>
+        <div class="menu-item-size">110g</div>
+        <div class="menu-item-price">38 RON</div>
+
+        <div class="menu-item-info">
+          <h3 class="menu-item-name">Asociere de vinuri</h3>
+          <p class="menu-item-desc">selecție ghidată de trei pahare de vinuri locale asociate cu preparatele alese</p>
+        </div>
+        <div class="menu-item-size">300ml</div>
+        <div class="menu-item-price">120 RON</div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- About Modal (Synced from index.html) -->
+  <div id="about-modal" class="about-modal" role="dialog" aria-modal="true" aria-label="Despre Alai Hub"
+    aria-hidden="true">
+    <div class="about-modal__inner">
+      <button class="about-modal__close" id="about-close" aria-label="Închide fereastra Despre">×</button>
+      <div class="about-modal__content">
+        <h2 class="about-modal__title">Alai Hub</h2>
+        <p class="about-modal__sub">Spațiu creativ / Craiova</p>
+        <div class="about-modal__body">
+          <p>Bine ați venit la ALAI HUB Craiova, spațiul cultural vibrant unde arta, comunitatea și creativitatea se
+            întâlnesc. Găzduim expoziții de artă contemporană, ateliere interactive, spectacole live și evenimente
+            culturale unice. Este locul ideal pentru artiști locali și iubitori de frumos, o comunitate deschisă care
+            inspiră, educă și transformă scena culturală.</p>
+        </div>
+        <div class="about-modal__links">
+          <a href="https://www.instagram.com/spatiul_alai_hub/" target="_blank" rel="noopener noreferrer"
+            class="about-modal__ext-link">Instagram ↗</a>
+          <a href="contact.html" class="about-modal__ext-link">Contact ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    /* About Modal Functionality */
+    const modal = document.getElementById('about-modal');
+    const openBtn = document.getElementById('nav-about');
+    const closeBtn = document.getElementById('about-close');
+
+    const openModal = () => {
+      modal.classList.add('is-open');
+      modal.removeAttribute('aria-hidden');
+      openBtn.setAttribute('aria-expanded', 'true');
+      closeBtn.focus();
+    };
+
+    const closeModal = () => {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      openBtn.setAttribute('aria-expanded', 'false');
+      openBtn.focus();
+    };
+
+    if (openBtn && modal && closeBtn) {
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
+    }
+  </script>
+
+</body>
+
+</html>

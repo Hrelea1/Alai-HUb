@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="ro">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Contactează echipa Alai Hub. Informații generale, parteneriate și detalii despre spațiu." />
+  <title>Contact — Alai Hub</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,200;0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,200;1,9..40,300&display=swap"
+    rel="stylesheet" />
+  <style>
+    /* ── Reset & Base ── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100vh;
+      background-color: #ffffff;
+      color: #000000;
+      font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    /* ── Header Navigation ── */
+    .header-nav {
+      position: fixed;
+      top: 2.4rem;
+      left: 2.4rem;
+      right: 2.4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+    }
+
+    .header-nav__left,
+    .header-nav__right {
+      display: flex;
+      gap: 2.4rem;
+      align-items: center;
+    }
+
+    .header-nav__link {
+      color: #8a8a8a;
+      text-decoration: none;
+      transition: color 0.25s ease;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: inherit;
+      font-weight: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      outline: none;
+    }
+
+    .header-nav__link:hover,
+    .header-nav__link.is-active {
+      color: #000000;
+    }
+
+    /* ── Main Layout Container ── */
+    .contact-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      width: 100%;
+      padding: 8rem 2.4rem 8rem 2.4rem;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 46% 54%;
+      max-width: 1200px;
+      width: 100%;
+      column-gap: 5rem;
+      align-items: center;
+    }
+
+    /* Left Column: Huge title */
+    .contact-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-title {
+      font-size: clamp(3rem, 7.5vw, 5.2rem);
+      font-weight: 500;
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      color: #000000;
+    }
+
+    /* Right Column: Contact Details */
+    .contact-right {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .contact-intro {
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+      font-weight: 400;
+      line-height: 1.6;
+      color: #1a1a1a;
+      max-width: 44ch;
+      letter-spacing: -0.01em;
+    }
+
+    .contact-divider {
+      width: 100%;
+      height: 1px;
+      background-color: #e5e5e5;
+      margin: 2.8rem 0;
+    }
+
+    .info-columns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: 3rem;
+      row-gap: 2rem;
+    }
+
+    .info-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .info-header {
+      font-size: 0.65rem;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #000000;
+      margin-bottom: 1.2rem;
+    }
+
+    .info-text-group {
+      margin-bottom: 1.4rem;
+    }
+
+    .info-name {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: #000000;
+      margin-bottom: 0.2rem;
+    }
+
+    .info-desc {
+      font-size: 0.72rem;
+      font-weight: 300;
+      color: #666666;
+      line-height: 1.4;
+    }
+
+    .info-label {
+      font-size: 0.68rem;
+      font-weight: 400;
+      color: #8a8a8a;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 0.2rem;
+    }
+
+    .info-value {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #000000;
+    }
+
+    .social-link {
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #000000;
+      text-decoration: none;
+      display: inline-block;
+      margin-bottom: 0.45rem;
+      transition: color 0.2s ease;
+    }
+
+    .social-link:hover {
+      color: #8a8a8a;
+    }
+
+    /* ── Footer ── */
+    .footer-copyright {
+      position: fixed;
+      bottom: 2.4rem;
+      left: 2.4rem;
+      font-size: 0.62rem;
+      font-weight: 400;
+      letter-spacing: 0.05em;
+      color: #8a8a8a;
+      pointer-events: none;
+    }
+
+    /* ── About Modal ── */
+    .about-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(26, 26, 26, 0.4);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      z-index: 1000;
+      opacity: 0;
+      visibility: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.4s ease, visibility 0.4s step-end;
+    }
+
+    .about-modal.is-open {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 0.4s ease, visibility 0s;
+    }
+
+    .about-modal__inner {
+      background: #ffffff;
+      color: #000000;
+      width: min(540px, 90vw);
+      border-radius: 6px;
+      box-shadow: 0 24px 80px rgba(0, 0, 0, 0.15);
+      padding: 4rem 3rem;
+      position: relative;
+      translate: 0 20px;
+      transition: translate 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .about-modal.is-open .about-modal__inner {
+      translate: 0 0;
+    }
+
+    .about-modal__close {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.8rem;
+      font-size: 1.5rem;
+      font-weight: 200;
+      color: #8a8a8a;
+      background: none;
+      border: none;
+      cursor: pointer;
+      transition: color 0.2s ease;
+      outline: none;
+    }
+
+    .about-modal__close:hover {
+      color: #000000;
+    }
+
+    .about-modal__title {
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.2rem;
+    }
+
+    .about-modal__sub {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #8a8a8a;
+      margin-bottom: 2.2rem;
+    }
+
+    .about-modal__body p {
+      font-size: 0.82rem;
+      font-weight: 300;
+      line-height: 1.6;
+      color: #444444;
+      margin-bottom: 1.2rem;
+    }
+
+    .about-modal__links {
+      display: flex;
+      gap: 1.6rem;
+      margin-top: 2.2rem;
+      border-top: 1px solid #eeeeee;
+      padding-top: 1.5rem;
+    }
+
+    .about-modal__ext-link {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #000000;
+      text-decoration: none;
+      transition: color 0.2s ease;
+    }
+
+    .about-modal__ext-link:hover {
+      color: #8a8a8a;
+    }
+
+    /* ── Responsive Styling ── */
+    @media (max-width: 960px) {
+      .header-nav {
+        top: 2rem;
+        left: 2rem;
+        right: 2rem;
+        font-size: 0.65rem;
+      }
+
+      .contact-container {
+        padding: 7rem 2rem 5rem 2rem;
+      }
+
+      .contact-grid {
+        grid-template-columns: 1fr;
+        row-gap: 3.5rem;
+      }
+
+      .contact-left {
+        align-items: flex-start;
+      }
+
+      .contact-divider {
+        margin: 2rem 0;
+      }
+
+      .footer-copyright {
+        position: relative;
+        bottom: auto;
+        left: auto;
+        margin-top: 4rem;
+        padding-left: 0;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .header-nav {
+        position: absolute;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.8rem;
+      }
+
+      .header-nav__right {
+        margin-top: 0.4rem;
+        flex-wrap: wrap;
+        gap: 1.2rem;
+      }
+
+      .header-nav__left {
+        gap: 1.2rem;
+      }
+
+      .contact-container {
+        padding-top: 10rem;
+      }
+
+      .info-columns {
+        grid-template-columns: 1fr;
+        row-gap: 1.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Header Navigation -->
+  <header class="header-nav" role="banner">
+    <div class="header-nav__left">
+      <a href="index.html" class="header-nav__link">← Hartă</a>
+      <button class="header-nav__link" id="nav-about">Despre</button>
+    </div>
+    <div class="header-nav__right">
+      <a href="menu.html" class="header-nav__link">Meniu</a>
+      <a href="events.html" class="header-nav__link">Evenimente</a>
+      <a href="contact.html" class="header-nav__link is-active">Contact</a>
+      <a href="#" class="header-nav__link">Autentificare</a>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="contact-container">
+    <div class="contact-grid">
+
+      <!-- Left: Title -->
+      <section class="contact-left">
+        <h1 class="contact-title">Contact us</h1>
+      </section>
+
+      <!-- Right: Info -->
+      <section class="contact-right">
+        <p class="contact-intro">
+          Ai întrebări sau ai nevoie de informații? Dă-ne un telefon sau scrie-ne un e-mail și îți răspundem cu drag. Ne
+          face o deosebită plăcere să te ajutăm!
+        </p>
+
+        <div class="contact-divider"></div>
+
+        <div class="info-columns">
+
+          <!-- General Enquiries -->
+          <div class="info-col">
+            <h2 class="info-header">General Enquiries</h2>
+
+            <div class="info-text-group">
+              <p class="info-name">Persoană de contact</p>
+              <p class="info-desc">Manager<br />Call center &amp; Owner</p>
+            </div>
+
+            <div class="info-text-group">
+              <p class="info-label">Telefon</p>
+              <p class="info-value">0745 266 953</p>
+            </div>
+
+            <div class="info-text-group">
+              <p class="info-label">Email</p>
+              <p class="info-value">office@alai-hub.ro</p>
+            </div>
+          </div>
+
+          <!-- Social Media -->
+          <div class="info-col">
+            <h2 class="info-header">Social Media</h2>
+            <a href="https://www.instagram.com/spatiul_alai_hub/" target="_blank" rel="noopener noreferrer"
+              class="social-link">Instagram</a>
+            <a href="#" class="social-link">Facebook</a>
+            <a href="#" class="social-link">Twitter</a>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- Footer Copyright -->
+  <footer class="footer-copyright">
+    <span>© Alai hub.Toate drepturile rezervate.</span>
+  </footer>
+
+  <!-- About Modal (Synced from index.html) -->
+  <div id="about-modal" class="about-modal" role="dialog" aria-modal="true" aria-label="Despre Alai Hub"
+    aria-hidden="true">
+    <div class="about-modal__inner">
+      <button class="about-modal__close" id="about-close" aria-label="Închide fereastra Despre">×</button>
+      <div class="about-modal__content">
+        <h2 class="about-modal__title">Alai Hub</h2>
+        <p class="about-modal__sub">Spațiu creativ / Craiova</p>
+        <div class="about-modal__body">
+          <p>Bine ați venit la ALAI HUB Craiova, spațiul cultural vibrant unde arta, comunitatea și creativitatea se
+            întâlnesc. Găzduim expoziții de artă contemporană, ateliere interactive, spectacole live și evenimente
+            culturale unice. Este locul ideal pentru artiști locali și iubitori de frumos, o comunitate deschisă care
+            inspiră, educă și transformă scena culturală.</p>
+        </div>
+        <div class="about-modal__links">
+          <a href="https://www.instagram.com/spatiul_alai_hub/" target="_blank" rel="noopener noreferrer"
+            class="about-modal__ext-link">Instagram ↗</a>
+          <a href="contact.html" class="about-modal__ext-link">Contact ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    'use strict';
+
+    /* About Modal Functionality */
+    const modal = document.getElementById('about-modal');
+    const openBtn = document.getElementById('nav-about');
+    const closeBtn = document.getElementById('about-close');
+
+    const openModal = () => {
+      modal.classList.add('is-open');
+      modal.removeAttribute('aria-hidden');
+      openBtn.setAttribute('aria-expanded', 'true');
+      closeBtn.focus();
+    };
+
+    const closeModal = () => {
+      modal.classList.remove('is-open');
+      modal.setAttribute('aria-hidden', 'true');
+      openBtn.setAttribute('aria-expanded', 'false');
+      openBtn.focus();
+    };
+
+    if (openBtn && modal && closeBtn) {
+      openBtn.addEventListener('click', openModal);
+      closeBtn.addEventListener('click', closeModal);
+      modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+      document.addEventListener('keydown', e => { if (e.key === 'Escape' && modal.classList.contains('is-open')) closeModal(); });
+    }
+  </script>
+
+</body>
+
+</html>
