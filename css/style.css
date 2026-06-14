@@ -1,0 +1,634 @@
+/* ═══════════════════════════════════════════════════════
+   ALAI HUB — style.css  (v4)
+═══════════════════════════════════════════════════════ */
+
+/* ── 1. Design Tokens ─────────────────────────────── */
+:root {
+  --bg:           #f0eeeb;
+  --bg-card:      #ffffff;
+  --ink:          #1a1a1a;
+  --ink-muted:    #8a8a8a;
+  --ink-faint:    #c0bebb;
+  --shadow-card:  0 4px 24px rgba(0,0,0,0.10), 0 12px 52px rgba(0,0,0,0.06);
+  --shadow-hover: 0 14px 64px rgba(0,0,0,0.24), 0 4px 14px rgba(0,0,0,0.10);
+  --radius-card:  5px;
+  --font-sans:    'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-serif:   'DM Serif Display', Georgia, serif;
+  --ease-out:     cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in:      cubic-bezier(0.7, 0, 0.84, 0);
+  --card-rot:     0deg;
+}
+
+/* ── 2. Reset & Base ──────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--bg);
+  font-family: var(--font-sans);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  cursor: default;
+}
+
+/* ── 3. Background Logo — FULL SCREEN COVER ───────── */
+.bg-logo {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.bg-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* fills the entire viewport */
+  object-position: center;
+  opacity: 0.80;
+  display: block;
+}
+
+/* ── 4. Loader — FULL SCREEN ──────────────────────── */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: var(--bg);
+  overflow: hidden;
+  transition: opacity 0.6s var(--ease-in), visibility 0.6s step-end;
+}
+
+.loader.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+/* GIF covers the entire loader screen */
+.loader__gif-wrap {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.loader__gif {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;        /* fills loader fullscreen */
+  object-position: center;
+  display: block;
+}
+
+/* Subtle dark scrim so brand text is readable */
+.loader__scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    rgba(0,0,0,0.25) 0%,
+    transparent 40%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.loader__brand {
+  position: absolute;
+  bottom: 2.4rem;
+  left: 2.4rem;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 300;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.85);
+  z-index: 3;
+}
+
+/* ── 5. Site Container ────────────────────────────── */
+.site {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: 1;
+}
+
+/* Cursor states */
+.site         { cursor: grab; }
+.site.is-dragging { cursor: grabbing; }
+
+/* ── 6. Canvas ────────────────────────────────────── */
+.canvas {
+  position: absolute;
+  width: 13000px;
+  height: 8000px;
+  top: 0;
+  left: 0;
+  will-change: transform;
+}
+
+/* ── 7. Cards ─────────────────────────────────────── */
+/*
+  KEY FIX: use individual CSS transform properties
+  (translate, rotate, scale) instead of monolithic 'transform'.
+  This allows:
+    • JS to animate 'translate' during disperse (no conflict)
+    • CSS keyframes to animate 'translate' for floating (no conflict)
+    • CSS hover to animate 'scale' (no conflict)
+    • --card-rot to control 'rotate' statically (never changes)
+*/
+.card {
+  position: absolute;
+  background: var(--bg-card);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--ink);
+  will-change: translate;
+
+  /* Individual transform properties */
+  rotate: var(--card-rot);
+  scale: 1;
+  translate: 0 0;
+
+  /* Only box-shadow & scale have CSS transitions (not translate — JS/animation handles that) */
+  transition: box-shadow 0.3s ease, scale 0.25s var(--ease-out);
+
+  /* Start invisible — JS controls entrance */
+  opacity: 0;
+}
+
+/*
+  All cards are the same pixel format: 540 × 360 (3:2 landscape)
+  Variants still exist in HTML but all render at the same size.
+*/
+.card--a, .card--b, .card--c,
+.card--d, .card--e, .card--f { width: 540px; height: 360px; }
+
+/* Card image */
+.card__img-wrap {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.card__img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ease-out);
+  will-change: transform;
+}
+
+/* Footer hidden — labels are shown in the content overlay instead */
+.card__footer { display: none; }
+.card__label  { display: none; }
+.card__arrow  { display: none; }
+
+/* Hover */
+.card:hover {
+  box-shadow: var(--shadow-hover);
+  scale: 1.028;
+  z-index: 20;
+}
+
+.card:hover .card__img-wrap img { transform: scale(1.06); }
+
+.card:active { scale: 0.97; }
+
+/* ── 8. Float animations (only translate, no transform) */
+/*
+  These ONLY animate the individual 'translate' property.
+  They don't touch 'rotate' or 'scale' so there's zero conflict.
+*/
+@keyframes float-a {
+  0%, 100% { translate: 0  0px; }
+  50%       { translate: 0 -7px; }
+}
+@keyframes float-b {
+  0%, 100% { translate: 0  0px; }
+  50%       { translate: 0 -10px; }
+}
+@keyframes float-c {
+  0%, 100% { translate: 0  0px; }
+  50%       { translate: 0 -5px; }
+}
+
+.card.float-a { animation: float-a 5.8s ease-in-out infinite; }
+.card.float-b { animation: float-b 6.8s ease-in-out infinite; }
+.card.float-c { animation: float-c 7.4s ease-in-out infinite; }
+
+/* Pause float while hovering or dragging */
+.card:hover,
+.site.is-dragging .card { animation-play-state: paused; }
+
+/* ── 9. UI Chrome ─────────────────────────────────── */
+.chrome { position: fixed; z-index: 50; }
+
+.chrome--bl { bottom: 2.2rem; left: 2.4rem; }
+.chrome--br {
+  bottom: 2.2rem; right: 2.4rem;
+  display: flex; gap: 1.6rem; align-items: center;
+}
+
+.chrome__brand {
+  font-size: 0.65rem;
+  font-weight: 300;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.chrome__link {
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 300;
+  letter-spacing: 0.16em;
+  text-transform: lowercase;
+  color: var(--ink-muted);
+  text-decoration: none;
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+.chrome__link:hover { color: var(--ink); }
+
+/* ── 10. Drag Hint ────────────────────────────────── */
+.drag-hint {
+  position: fixed;
+  bottom: 4rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 48;
+  pointer-events: none;
+  transition: opacity 1.2s ease;
+}
+
+.drag-hint span {
+  font-size: 0.6rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.drag-hint.is-hidden { opacity: 0; }
+
+/* ── 11. About Modal ──────────────────────────────── */
+.about-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.4s var(--ease-out), visibility 0.4s step-end;
+}
+
+.about-modal.is-open {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.4s var(--ease-out), visibility 0s;
+}
+
+.about-modal::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(240, 238, 235, 0.88);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+.about-modal__inner {
+  position: relative;
+  z-index: 2;
+  width: min(540px, 90vw);
+  background: var(--bg-card);
+  border-radius: 6px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.16);
+  padding: 3.2rem 3.6rem 3.6rem;
+  translate: 0 20px;
+  transition: translate 0.4s var(--ease-out);
+}
+
+.about-modal.is-open .about-modal__inner { translate: 0 0; }
+
+.about-modal__close {
+  position: absolute;
+  top: 1.2rem;
+  right: 1.4rem;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--ink-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: color 0.2s ease, rotate 0.2s ease;
+  font-family: var(--font-sans);
+  font-weight: 300;
+}
+.about-modal__close:hover { color: var(--ink); rotate: 90deg; }
+
+.about-modal__title {
+  font-family: var(--font-serif);
+  font-size: 2.4rem;
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.1;
+  margin-bottom: 0.3rem;
+}
+
+.about-modal__sub {
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  margin-bottom: 2rem;
+}
+
+.about-modal__body p {
+  font-size: 0.88rem;
+  line-height: 1.7;
+  color: var(--ink);
+  font-weight: 300;
+  margin-bottom: 1rem;
+}
+.about-modal__body p:last-child { margin-bottom: 0; }
+
+.about-modal__links {
+  display: flex;
+  gap: 2rem;
+  margin-top: 2.4rem;
+  padding-top: 1.6rem;
+  border-top: 1px solid rgba(0,0,0,0.07);
+}
+
+.about-modal__ext-link {
+  font-size: 0.68rem;
+  font-weight: 300;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+.about-modal__ext-link:hover { color: var(--ink); }
+
+/* ── 12. Content Overlay (bradyperron-style) ──────── */
+.content-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: var(--bg);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.55s var(--ease-out), visibility 0s 0.55s;
+}
+
+.content-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 0.55s var(--ease-out), visibility 0s;
+}
+
+/* Background watermark inside overlay */
+.content-overlay__bg {
+  position: absolute;
+  inset: 0;
+  background-image: url('../assets/bg-logo.png');
+  background-size: cover;
+  background-position: center;
+  opacity: 0.07;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Close button — top right, like bradyperron */
+.content-overlay__close {
+  position: fixed;
+  top: 2rem;
+  right: 2.4rem;
+  z-index: 20;
+  width: 2.6rem;
+  height: 2.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  font-weight: 200;
+  line-height: 1;
+  color: var(--ink-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-sans);
+  transition: color 0.2s ease, rotate 0.3s var(--ease-out);
+}
+
+.content-overlay__close:hover {
+  color: var(--ink);
+  rotate: 90deg;
+}
+
+/* Split layout: text left, image right */
+.content-overlay__layout {
+  display: grid;
+  grid-template-columns: 45% 55%;
+  height: 100dvh;
+  position: relative;
+  z-index: 1;
+}
+
+/* Text body — slides up on open */
+.content-overlay__body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 8rem 5rem 5rem 5rem;
+  translate: 0 30px;
+  opacity: 0;
+  transition:
+    translate 0.65s var(--ease-out) 0.1s,
+    opacity   0.5s  ease            0.1s;
+}
+
+.content-overlay.is-open .content-overlay__body {
+  translate: 0 0;
+  opacity: 1;
+}
+
+/* ── Back button — prominent easy exit ─────────────── */
+.content-overlay__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-sans);
+  font-size: 0.65rem;
+  font-weight: 300;
+  letter-spacing: 0.20em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  margin-bottom: 3.2rem;
+  transition: color 0.22s ease, gap 0.22s var(--ease-out);
+}
+
+.content-overlay__back:hover {
+  color: var(--ink);
+  gap: 0.9rem;
+}
+
+.content-overlay__back-arrow {
+  display: inline-block;
+  transition: transform 0.22s var(--ease-out);
+}
+
+.content-overlay__back:hover .content-overlay__back-arrow {
+  transform: translateX(-4px);
+}
+
+.content-overlay__label {
+  font-size: 0.6rem;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 1.2rem;
+}
+
+.content-overlay__title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.8rem, 5.5vw, 5.5rem);
+  font-weight: 400;
+  color: var(--ink);
+  line-height: 1.0;
+  letter-spacing: -0.01em;
+  margin-bottom: 2.2rem;
+}
+
+.content-overlay__desc {
+  font-size: 0.88rem;
+  line-height: 1.85;
+  color: var(--ink-muted);
+  font-weight: 300;
+  max-width: 40ch;
+  margin-bottom: 3.5rem;
+}
+
+.content-overlay__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(0,0,0,0.18);
+  padding-bottom: 0.35rem;
+  width: fit-content;
+  transition: border-color 0.25s ease, letter-spacing 0.25s ease;
+}
+
+.content-overlay__cta:hover {
+  border-color: var(--ink);
+  letter-spacing: 0.24em;
+}
+
+/* Hero image — slides in from right */
+.content-overlay__hero {
+  position: relative;
+  overflow: hidden;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.7s var(--ease-out) 0.05s;
+}
+
+.content-overlay.is-open .content-overlay__hero {
+  clip-path: inset(0 0% 0 0);
+}
+
+.content-overlay__hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  scale: 1.08;
+  transition: scale 0.8s var(--ease-out) 0.1s;
+}
+
+.content-overlay.is-open .content-overlay__hero img {
+  scale: 1;
+}
+
+/* Responsive overlay */
+@media (max-width: 768px) {
+  .content-overlay__layout {
+    grid-template-columns: 1fr;
+    grid-template-rows: 55dvh 1fr;
+    overflow-y: auto;
+  }
+
+  .content-overlay__hero { grid-row: 1; clip-path: inset(0 0 100% 0); }
+  .content-overlay.is-open .content-overlay__hero { clip-path: inset(0 0 0% 0); }
+
+  .content-overlay__body {
+    grid-row: 2;
+    padding: 3rem 2.4rem 4rem;
+    justify-content: flex-start;
+  }
+
+  .content-overlay__title { font-size: clamp(2rem, 8vw, 3rem); }
+}
+
+
+/* ── 13. Scrollbar suppression ────────────────────── */
+::-webkit-scrollbar { display: none; }
+* { scrollbar-width: none; }
+
+/* ── 14. Focus (a11y) ─────────────────────────────── */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* ── 15. Responsive ───────────────────────────────── */
+@media (max-width: 768px) {
+  .card--a, .card--b, .card--c,
+  .card--d, .card--e, .card--f { width: 360px; height: 240px; }
+  .chrome--bl { bottom: 1.6rem; left: 1.6rem; }
+  .chrome--br {
+    bottom: 1.6rem;
+    right: 1.6rem;
+    gap: 0.5rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    max-width: 65%;
+  }
+  .about-modal__inner { padding: 2.4rem 2rem 2.4rem; }
+  .about-modal__title { font-size: 1.8rem; }
+}
+
+@media (max-width: 480px) {
+  .card--a, .card--b, .card--c,
+  .card--d, .card--e, .card--f { width: 284px; height: 190px; }
+}
